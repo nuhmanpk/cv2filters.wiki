@@ -8,56 +8,60 @@ import cv2
 
 filters = Filters()
 
-image = cv2.imread('./img.jpg')
+og_image = cv2.imread('./img.jpg')
 
-# image = filters.read_image('/Users/Desktop/testing/images/img.png')
+image = filters.histogram_correction(og_image)
+cv2.imwrite('histo.jpg', image)
 
-image = filters.blur(image, kernal_size=(101, 101))
+image = filters.pencil(og_image)
+cv2.imwrite('pencil.jpg', image)
+
+image = filters.blur(og_image, kernal_size=(101, 101))
 cv2.imwrite('blur.jpg', image)
 
-image = filters.detect_edges(image)
+image = filters.detect_edges(og_image)
 cv2.imwrite('edge.jpg', image)
 
-image = filters.crop_image(image, 10, 12, 100, 120)
+image = filters.crop_image(og_image, 10, 12, 100, 120)
 cv2.imwrite('crop.jpg', image)
 
-image = filters.bilateral_filter(image, d=12, sigma_color=150)
+image = filters.bilateral_filter(og_image, d=12, sigma_color=150)
 cv2.imwrite('bilateral.jpg', image)
 
-image = filters.closing(image, iterations=3)
+image = filters.closing(og_image, iterations=3)
 cv2.imwrite('closing.jpg', image)
 
-image = filters.convert_to_grayscale(image)
+image = filters.convert_to_grayscale(og_image)
 cv2.imwrite('grayscale.jpg', image)
 
-image = filters.dilation(image)
+image = filters.dilation(og_image)
 cv2.imwrite('dilation.jpg', image)
 
-image = filters.erosion(image)
+image = filters.erosion(og_image)
 cv2.imwrite('erosion.jpg', image)
 
-image = filters.flip_image(image, flip_code=1)
+image = filters.flip_image(og_image, flip_code=1)
 cv2.imwrite('flip.jpg', image)
 
-image = filters.highlight_box(image, [100, 250, 300, 500])
+image = filters.highlight_box(og_image, [100, 250, 300, 500])
 cv2.imwrite('highlight.jpg', image)
 
-image = filters.image_segmentation(image)
+image = filters.image_segmentation(og_image)
 cv2.imwrite('segmentation.jpg', image)
 
-image = filters.increase_brightness(image)
+image = filters.increase_brightness(og_image)
 cv2.imwrite('brightness.jpg', image)
 
-image = filters.morphological_opening(image)
+image = filters.morphological_opening(og_image)
 cv2.imwrite('opening.jpg', image)
 
-image = filters.resize_image(image, width=250, height=250)
+image = filters.resize_image(og_image, width=250, height=250)
 cv2.imwrite('resize.jpg', image)
 
-image = filters.rotate_image(image, angle=20)
+image = filters.rotate_image(og_image, angle=20)
 cv2.imwrite('rotate.jpg', image)
 
-image = filters.sobel_filter(image)
+image = filters.sobel_filter(og_image)
 cv2.imwrite('sobel.jpg', image)
 
 ```
