@@ -8,7 +8,9 @@ import cv2
 
 filters = Filters()
 
-image = filters.read_image('/Users/Desktop/testing/images/img.png')
+image = cv2.imread('./img.jpg')
+
+# image = filters.read_image('/Users/Desktop/testing/images/img.png')
 
 image = filters.blur(image, kernal_size=(101, 101))
 cv2.imwrite('blur.jpg', image)
